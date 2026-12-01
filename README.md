@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://tokenwave-ai.github.io/NL2Repo-Pro/"><img src="assets/icons/tokenwave.svg" alt="" height="16" align="absmiddle"> Blog</a> ·
-  <img src="assets/icons/arxiv.svg" alt="" height="16" align="absmiddle"> Paper (soon) ·
+  <a href="https://arxiv.org/abs/2611.38050"><img src="assets/icons/arxiv.svg" alt="" height="16" align="absmiddle"> Paper</a> ·
   <a href="https://huggingface.co/datasets/Tokenwave-AI/NL2Repo-Pro"><img src="assets/icons/huggingface.svg" alt="" height="16" align="absmiddle"> Dataset</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="README.zh-CN.md">中文</a>
@@ -124,4 +124,13 @@ The code in this repository is under the [Apache License 2.0](LICENSE). Each tas
 
 ## Citation
 
-Coming with the arXiv version.
+If you use NL2Repo-Pro, please cite the paper:
+
+```bibtex
+@article{qi2026nl2repopro,
+  title   = {NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature},
+  author  = {Qi, Heli and Liu, Minghao and Liu, Jiarui and Ding, Jingzhe and Zeng, Qingcheng and Zhang, Weijia and Xiao, Yunze and Wu, Yuchen and Zhao, Bing and Huang, Jen-Tse and Huang, Stephen and Jin, Zhijing and Cheung, Eli and Diab, Mona and Xuan, Weihao},
+  journal = {arXiv preprint arXiv:2611.38050},
+  year    = {2026}
+}
+```

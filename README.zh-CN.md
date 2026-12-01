@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://tokenwave-ai.github.io/NL2Repo-Pro/"><img src="assets/icons/tokenwave.svg" alt="" height="16" align="absmiddle"> 博客</a> ·
-  <img src="assets/icons/arxiv.svg" alt="" height="16" align="absmiddle"> 论文（即将发布） ·
+  <a href="https://arxiv.org/abs/2611.38050"><img src="assets/icons/arxiv.svg" alt="" height="16" align="absmiddle"> 论文</a> ·
   <a href="https://huggingface.co/datasets/Tokenwave-AI/NL2Repo-Pro"><img src="assets/icons/huggingface.svg" alt="" height="16" align="absmiddle"> 数据集</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="README.md">English</a>
@@ -124,4 +124,13 @@ Claude Code 会在 base URL 后面加上 `/v1/messages`，所以要填 endpoint 
 
 ## 引用
 
-arXiv 版本发布后补充。
+如果用到了 NL2Repo-Pro，请引用论文：
+
+```bibtex
+@article{qi2026nl2repopro,
+  title   = {NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature},
+  author  = {Qi, Heli and Liu, Minghao and Liu, Jiarui and Ding, Jingzhe and Zeng, Qingcheng and Zhang, Weijia and Xiao, Yunze and Wu, Yuchen and Zhao, Bing and Huang, Jen-Tse and Huang, Stephen and Jin, Zhijing and Cheung, Eli and Diab, Mona and Xuan, Weihao},
+  journal = {arXiv preprint arXiv:2611.38050},
+  year    = {2026}
+}
+```
