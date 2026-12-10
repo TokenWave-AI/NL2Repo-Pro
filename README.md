@@ -24,7 +24,7 @@ The benchmark has 150 tasks in Python, Go, Rust, Java and JavaScript. The median
 <p align="center"><img src="assets/task.svg" alt="A task and its grading" width="820"></p>
 <p align="center"><sub>A task and its grading. A test counts for every feature it calls directly, and a feature is accepted only when all of its tests pass: here 87% of the graded tests pass, yet only 32 of 64 features are accepted. The example is illustrative, and task files call a feature a capability and a layer a group.</sub></p>
 
-This repository holds the Harbor configs of the systems we evaluated, a script to download the tasks, a script to summarize the results, and the project page (`docs/`). The tasks, with their grading code, are on [Hugging Face](https://huggingface.co/datasets/Tokenwave-AI/NL2Repo-Pro). Every task is a standard [Harbor](https://github.com/laude-institute/harbor) task directory.
+This repository holds Harbor configs set up as in our runs, a script to download the tasks, a script to summarize the results, and the project page (`docs/`). The tasks, with their grading code, are on [Hugging Face](https://huggingface.co/datasets/Tokenwave-AI/NL2Repo-Pro). Every task is a standard [Harbor](https://github.com/laude-institute/harbor) task directory.
 
 ## Results
 
@@ -34,10 +34,14 @@ Feature score, the share of a library's features whose tests all pass, on 150 ta
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | Claude Opus 5.5 | Claude Code 2.1.311 | **61.7** | 87.2 | 7 | 58.9 | 57.6 | 59.2 | 61.0 | 78.6 |
 | GPT-6.1 Sol | Codex CLI 0.164.0 | **47.1** | 81.8 | 0 | 39.6 | 49.7 | 49.9 | 43.2 | 71.7 |
+| MiniMax M4 | Claude Code 2.1.304 | **44.3** | 79.7 | 0 | 37.1 | 50.2 | 42.1 | 42.1 | 68.0 |
+| Kimi K3.1 Pro | Claude Code 2.1.311 | **40.3** | – | – | – | – | – | – | – |
 | DeepSeek V4.1 Flash | Claude Code 2.1.311 | **37.7** | 73.5 | 0 | 31.5 | 43.4 | 35.0 | 32.9 | 61.5 |
+| Hy4-preview | Claude Code 2.1.311 | **34.6** | 67.1 | 1 | 29.1 | 33.6 | 30.9 | 30.8 | 62.1 |
+| GLM-5.3 | Claude Code 2.1.311 | **30.6** | – | – | – | – | – | – | – |
 | Grok 4.7 | Claude Code 2.1.311 | **22.5** | 51.4 | 0 | 15.5 | 25.1 | 18.5 | 23.3 | 47.4 |
 
-Every system ran with reasoning effort xhigh. The scores of every task are in [`results/paper-v1.tsv`](results/paper-v1.tsv).
+–: not available. Every system ran with reasoning effort xhigh. Per-task scores are in [`results/paper.tsv`](results/paper.tsv).
 
 ## Setup
 
@@ -90,7 +94,7 @@ export ANTHROPIC_BASE_URL=https://gateway.example.com
 harbor run -c configs/claude-opus-5-5.yaml -p NL2Repo-Pro/run --allow-agent-host gateway.example.com
 ```
 
-Claude Code adds `/v1/messages` to its base URL, so give it the root of the endpoint. Codex adds `/responses`, so `OPENAI_BASE_URL` ends in `/v1`. The configs for DeepSeek V4.1 Flash and Grok 4.7 run those models in Claude Code, so they need an endpoint that serves them through the Anthropic Messages API.
+Claude Code adds `/v1/messages` to its base URL, so give it the root of the endpoint. Codex adds `/responses`, so `OPENAI_BASE_URL` ends in `/v1`. The configs for models other than Claude Opus 5.5 and GPT-6.1 Sol run them in Claude Code, so they need an endpoint that serves them through the Anthropic Messages API. The MiniMax M4 config keeps the settings its runs used, which differ from the table below: Claude Code 2.1.304, the model aliases and the model fallback at their defaults, and extra endpoint settings.
 
 To test another model, copy the closest config and change `model_name` and the two alias variables, `ANTHROPIC_DEFAULT_FABLE_MODEL` and `ANTHROPIC_SMALL_FAST_MODEL`. Set the model in the config. With `-c`, Harbor ignores `-m` unless `-a` is also given, and `-a` replaces the agent of the config.
 
@@ -129,7 +133,7 @@ If you use NL2Repo-Pro, please cite the paper:
 ```bibtex
 @article{qi2026nl2repopro,
   title   = {NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature},
-  author  = {Qi, Heli and Liu, Minghao and Liu, Jiarui and Ding, Jingzhe and Zeng, Qingcheng and Zhang, Weijia and Xiao, Yunze and Wu, Yuchen and Zhao, Bing and Huang, Jen-Tse and Huang, Stephen and Jin, Zhijing and Cheung, Eli and Diab, Mona and Xuan, Weihao},
+  author  = {Qi, Heli and Liu, Minghao and Liu, Jiarui and Ding, Jingzhe and Zeng, Qingcheng and Yu, Kefan and Zhang, Weijia and Xiao, Yunze and Wu, Yuchen and Zhao, Bing and Huang, Jen-Tse and Huang, Stephen and Jin, Zhijing and Cheung, Eli and Diab, Mona and Xuan, Weihao},
   journal = {arXiv preprint arXiv:2611.38050},
   year    = {2026}
 }

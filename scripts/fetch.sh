@@ -24,7 +24,7 @@ for arg in "$@"; do
   elif [[ " $LANGS " == *" $arg "* ]]; then
     includes+=(--include "tasks/$arg/*" --include "images/$arg/*")
   else
-    lang=$(awk -F'\t' -v id="$arg" '$1 == id {print $2; exit}' "$HERE/results/paper-v1.tsv")
+    lang=$(awk -F'\t' -v id="$arg" '$1 == id {print $2; exit}' "$HERE/results/paper.tsv")
     [ -n "$lang" ] || { echo "unknown task: $arg" >&2; exit 1; }
     includes+=(--include "tasks/$lang/$arg.tar.zst" --include "images/$lang/$arg.tar")
   fi

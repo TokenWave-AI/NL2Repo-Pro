@@ -1,0 +1,30 @@
+# MiniMax M4 in Claude Code, with the settings its runs used. They differ from the other Claude Code
+# configs: Claude Code 2.1.304, the model aliases and the model fallback left at their defaults (no
+# ANTHROPIC_DEFAULT_FABLE_MODEL, ANTHROPIC_SMALL_FAST_MODEL or CLAUDE_CODE_NO_MODEL_FALLBACK), and
+# the endpoint settings at the end of env.
+#
+#   export ANTHROPIC_API_KEY=... ANTHROPIC_BASE_URL=https://<endpoint host>
+#   harbor run -c configs/minimax-m4.yaml -p NL2Repo-Pro/run --allow-agent-host <endpoint host>
+#
+# The endpoint serves the model through the Anthropic Messages API. Give its root, without /v1.
+agent_setup_timeout_multiplier: 10
+agents:
+  - name: claude-code
+    model_name: "MiniMax-M4"
+    kwargs:
+      version: "2.1.304"
+      reasoning_effort: xhigh
+      disallowed_tools: "WebSearch,WebFetch"
+    env:
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY}"
+      ANTHROPIC_BASE_URL: "${ANTHROPIC_BASE_URL}"
+      # Claude Code assumes a 200K window for a model it does not know.
+      CLAUDE_CODE_MAX_CONTEXT_TOKENS: "1000000"
+      # Background subagents finish before the run ends.
+      CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS: "0"
+      # Endpoint settings of these runs: request body, timeouts and stream watchdog.
+      CLAUDE_CODE_EXTRA_BODY: '{"max_tokens":131072,"thinking":{"type":"adaptive","display":"summarized"},"output_config":{"effort":"xhigh"}}'
+      API_TIMEOUT_MS: "18000000"
+      BUN_CONFIG_HTTP_IDLE_TIMEOUT: "0"
+      CLAUDE_ENABLE_STREAM_WATCHDOG: "1"
+      CLAUDE_STREAM_IDLE_TIMEOUT_MS: "18000000"

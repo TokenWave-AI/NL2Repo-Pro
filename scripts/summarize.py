@@ -14,7 +14,7 @@ from collections import defaultdict
 from pathlib import Path
 
 LANGS = ["python", "go", "rust", "java", "javascript"]
-PAPER = Path(__file__).resolve().parent.parent / "results" / "paper-v1.tsv"
+PAPER = Path(__file__).resolve().parent.parent / "results" / "paper.tsv"
 
 
 def load_trials(roots):

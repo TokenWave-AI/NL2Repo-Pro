@@ -24,7 +24,7 @@ NL2Repo-Pro 是一个评测编程 agent 从零构建生产级规模代码库的�
 <p align="center"><img src="assets/task.svg" alt="一道题及其评分方式" width="820"></p>
 <p align="center"><sub>一道题及其评分方式。一个测试计入它直接调用的每个 feature，一个 feature 的测试全部通过才算被接受：图中 87% 的计分测试通过，但 64 个 feature 中只有 32 个被接受。图中的例子仅作示意。题目文件里把 feature 称为 capability，把层称为 group。</sub></p>
 
-本仓库包含我们评测过的各系统的 Harbor 配置、一个下载题目的脚本、一个汇总结果的脚本，以及项目主页（`docs/`）。题目及其评分代码放在 [Hugging Face](https://huggingface.co/datasets/Tokenwave-AI/NL2Repo-Pro) 上。每道题都是标准的 [Harbor](https://github.com/laude-institute/harbor) 题目目录。
+本仓库包含按我们评测时的设置写好的 Harbor 配置、一个下载题目的脚本、一个汇总结果的脚本，以及项目主页（`docs/`）。题目及其评分代码放在 [Hugging Face](https://huggingface.co/datasets/Tokenwave-AI/NL2Repo-Pro) 上。每道题都是标准的 [Harbor](https://github.com/laude-institute/harbor) 题目目录。
 
 ## 结果
 
@@ -34,10 +34,14 @@ Feature 得分指一个库中测试全部通过的 feature 所占的比例。下
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | Claude Opus 5.5 | Claude Code 2.1.311 | **61.7** | 87.2 | 7 | 58.9 | 57.6 | 59.2 | 61.0 | 78.6 |
 | GPT-6.1 Sol | Codex CLI 0.164.0 | **47.1** | 81.8 | 0 | 39.6 | 49.7 | 49.9 | 43.2 | 71.7 |
+| MiniMax M4 | Claude Code 2.1.304 | **44.3** | 79.7 | 0 | 37.1 | 50.2 | 42.1 | 42.1 | 68.0 |
+| Kimi K3.1 Pro | Claude Code 2.1.311 | **40.3** | – | – | – | – | – | – | – |
 | DeepSeek V4.1 Flash | Claude Code 2.1.311 | **37.7** | 73.5 | 0 | 31.5 | 43.4 | 35.0 | 32.9 | 61.5 |
+| Hy4-preview | Claude Code 2.1.311 | **34.6** | 67.1 | 1 | 29.1 | 33.6 | 30.9 | 30.8 | 62.1 |
+| GLM-5.3 | Claude Code 2.1.311 | **30.6** | – | – | – | – | – | – | – |
 | Grok 4.7 | Claude Code 2.1.311 | **22.5** | 51.4 | 0 | 15.5 | 25.1 | 18.5 | 23.3 | 47.4 |
 
-所有系统的推理强度（reasoning effort）都设为 xhigh。每道题的分数见 [`results/paper-v1.tsv`](results/paper-v1.tsv)。
+–：无此数据。所有系统的推理强度（reasoning effort）都设为 xhigh。逐题分数见 [`results/paper.tsv`](results/paper.tsv)。
 
 ## 环境准备
 
@@ -90,7 +94,7 @@ export ANTHROPIC_BASE_URL=https://gateway.example.com
 harbor run -c configs/claude-opus-5-5.yaml -p NL2Repo-Pro/run --allow-agent-host gateway.example.com
 ```
 
-Claude Code 会在 base URL 后面加上 `/v1/messages`，所以要填 endpoint 的根地址。Codex 会加上 `/responses`，所以 `OPENAI_BASE_URL` 以 `/v1` 结尾。DeepSeek V4.1 Flash 和 Grok 4.7 的配置是在 Claude Code 中运行这两个模型，因此需要一个通过 Anthropic Messages API 提供它们的 endpoint。
+Claude Code 会在 base URL 后面加上 `/v1/messages`，所以要填 endpoint 的根地址。Codex 会加上 `/responses`，所以 `OPENAI_BASE_URL` 以 `/v1` 结尾。除 Claude Opus 5.5 和 GPT-6.1 Sol 以外，其他模型的配置都是在 Claude Code 中运行，因此需要一个通过 Anthropic Messages API 提供该模型的 endpoint。MiniMax M4 的配置保留了它评测时实际用的设置，和下表有三处不同：Claude Code 版本是 2.1.304，模型别名和模型回退都保持默认，另外加了几项 endpoint 设置。
 
 要测试其他模型，复制最接近的配置，修改 `model_name` 和两个别名变量 `ANTHROPIC_DEFAULT_FABLE_MODEL`、`ANTHROPIC_SMALL_FAST_MODEL`。模型要在配置里设置：使用 `-c` 时，除非同时给出 `-a`，Harbor 会忽略 `-m`，而 `-a` 会替换配置里的 agent。
 
@@ -129,7 +133,7 @@ Claude Code 会在 base URL 后面加上 `/v1/messages`，所以要填 endpoint 
 ```bibtex
 @article{qi2026nl2repopro,
   title   = {NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature},
-  author  = {Qi, Heli and Liu, Minghao and Liu, Jiarui and Ding, Jingzhe and Zeng, Qingcheng and Zhang, Weijia and Xiao, Yunze and Wu, Yuchen and Zhao, Bing and Huang, Jen-Tse and Huang, Stephen and Jin, Zhijing and Cheung, Eli and Diab, Mona and Xuan, Weihao},
+  author  = {Qi, Heli and Liu, Minghao and Liu, Jiarui and Ding, Jingzhe and Zeng, Qingcheng and Yu, Kefan and Zhang, Weijia and Xiao, Yunze and Wu, Yuchen and Zhao, Bing and Huang, Jen-Tse and Huang, Stephen and Jin, Zhijing and Cheung, Eli and Diab, Mona and Xuan, Weihao},
   journal = {arXiv preprint arXiv:2611.38050},
   year    = {2026}
 }
