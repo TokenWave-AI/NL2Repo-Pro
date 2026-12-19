@@ -1,6 +1,7 @@
 """Summarize Harbor runs on NL2Repo-Pro in the format of the paper's main table.
 
-    python scripts/summarize.py jobs [more job folders]
+    python scripts/summarize.py                     # the paper's results, from results/paper.tsv
+    python scripts/summarize.py jobs [more folders] # your runs, with the paper's systems below
 
 For each system (agent and model) it reports, over the tasks it was scored on: the feature
 score (mean reward), the test pass rate, the number of tasks with every feature accepted, and
@@ -55,9 +56,23 @@ def print_table(rows):
         print("| " + " | ".join([name] + row) + " |")
 
 
+def paper_rows(paper, language, tasks=None):
+    """The paper's systems over the given tasks (default: all), ordered by feature score."""
+    reference = defaultdict(dict)
+    for r in paper:
+        if tasks is None or r["instance_id"] in tasks:
+            reference[r["model"]][r["instance_id"]] = (float(r["feature_score"]), float(r["test_pass_rate"]))
+    ordered = sorted(reference, key=lambda s: -sum(f for f, _ in reference[s].values()))
+    return [(s, summarize(reference[s], language)) for s in ordered]
+
+
 def main(roots):
     paper = list(csv.DictReader(PAPER.open(), delimiter="\t"))
     language = {r["instance_id"]: r["language"] for r in paper}
+
+    if not roots:
+        print_table(paper_rows(paper, language))
+        return
 
     first = {}      # (system, task) -> (started_at, score) of the earliest scored trial
     unscored = defaultdict(int)
@@ -80,16 +95,9 @@ def main(roots):
         print(f"\n{system}: {n} trial(s) without a score (agent or verifier error), not counted.")
 
     tasks = set().union(*by_system.values())
-    reference = defaultdict(dict)
-    for r in paper:
-        if r["instance_id"] in tasks:
-            reference[f'{r["model"]} (paper)'][r["instance_id"]] = (
-                float(r["feature_score"]), float(r["test_pass_rate"]))
     print(f"\nThe paper's systems on the same {len(tasks)} task(s):\n")
-    print_table([(s, summarize(t, language)) for s, t in reference.items()])
+    print_table([(f"{s} (paper)", row) for s, row in paper_rows(paper, language, tasks)])
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        sys.exit(__doc__)
     main(sys.argv[1:])

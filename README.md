@@ -35,13 +35,13 @@ Feature score, the share of a library's features whose tests all pass, on 150 ta
 | Claude Opus 5.5 | Claude Code 2.1.311 | **61.7** | 87.2 | 7 | 58.9 | 57.6 | 59.2 | 61.0 | 78.6 |
 | GPT-6.1 Sol | Codex CLI 0.164.0 | **47.1** | 81.8 | 0 | 39.6 | 49.7 | 49.9 | 43.2 | 71.7 |
 | MiniMax M4 | Claude Code 2.1.304 | **44.3** | 79.7 | 0 | 37.1 | 50.2 | 42.1 | 42.1 | 68.0 |
-| Kimi K3.1 Pro | Claude Code 2.1.311 | **40.3** | – | – | – | – | – | – | – |
+| Hy4 | Claude Code 2.1.311 | **43.0** | 77.8 | 0 | 35.3 | 48.1 | 43.7 | 38.5 | 68.8 |
+| Kimi K3.1 Pro | Claude Code 2.1.311 | **40.3** | 75.1 | 0 | 33.0 | 46.8 | 37.5 | 38.9 | 63.8 |
 | DeepSeek V4.1 Flash | Claude Code 2.1.311 | **37.7** | 73.5 | 0 | 31.5 | 43.4 | 35.0 | 32.9 | 61.5 |
-| Hy4-preview | Claude Code 2.1.311 | **34.6** | 67.1 | 1 | 29.1 | 33.6 | 30.9 | 30.8 | 62.1 |
-| GLM-5.3 | Claude Code 2.1.311 | **30.6** | – | – | – | – | – | – | – |
+| GLM-5.3 | Claude Code 2.1.311 | **30.9** | 62.5 | 0 | 24.1 | 33.8 | 27.7 | 29.0 | 56.4 |
 | Grok 4.7 | Claude Code 2.1.311 | **22.5** | 51.4 | 0 | 15.5 | 25.1 | 18.5 | 23.3 | 47.4 |
 
-–: not available. Every system ran with reasoning effort xhigh. Per-task scores are in [`results/paper.tsv`](results/paper.tsv).
+Every system ran with reasoning effort xhigh, except Hy4, whose highest effort is high. Per-task scores are in [`results/paper.tsv`](results/paper.tsv). Running `python scripts/summarize.py` with no arguments prints this table from them.
 
 ## Setup
 
@@ -94,14 +94,14 @@ export ANTHROPIC_BASE_URL=https://gateway.example.com
 harbor run -c configs/claude-opus-5-5.yaml -p NL2Repo-Pro/run --allow-agent-host gateway.example.com
 ```
 
-Claude Code adds `/v1/messages` to its base URL, so give it the root of the endpoint. Codex adds `/responses`, so `OPENAI_BASE_URL` ends in `/v1`. The configs for models other than Claude Opus 5.5 and GPT-6.1 Sol run them in Claude Code, so they need an endpoint that serves them through the Anthropic Messages API. The MiniMax M4 config keeps the settings its runs used, which differ from the table below: Claude Code 2.1.304, the model aliases and the model fallback at their defaults, and extra endpoint settings.
+Claude Code adds `/v1/messages` to its base URL, so give it the root of the endpoint. Codex adds `/responses`, so `OPENAI_BASE_URL` ends in `/v1`. The configs for models other than Claude Opus 5.5 and GPT-6.1 Sol run them in Claude Code, so they need an endpoint that serves them through the Anthropic Messages API. The MiniMax M4 config keeps the settings its runs used, which differ from the table below: Claude Code 2.1.304, the model aliases and the model fallback at their defaults, and extra endpoint settings. The Hy4 config also keeps its run settings: reasoning effort high, the model's highest, and the context window at the model default.
 
 To test another model, copy the closest config and change `model_name` and the two alias variables, `ANTHROPIC_DEFAULT_FABLE_MODEL` and `ANTHROPIC_SMALL_FAST_MODEL`. Set the model in the config. With `-c`, Harbor ignores `-m` unless `-a` is also given, and `-a` replaces the agent of the config.
 
 | Setting | Claude Code | Codex CLI |
 |---|---|---|
 | Harness version | 2.1.311 | 0.164.0 |
-| Reasoning effort | xhigh | xhigh |
+| Reasoning effort | xhigh (high for Hy4) | xhigh |
 | Web search and web fetch | off | off |
 | Model | every model alias points to the tested model | the tested model |
 | Context window | from the `[1m]` model name for Claude Opus 5.5, `CLAUDE_CODE_MAX_CONTEXT_TOKENS` for other models | `model_context_window`, 1,050,000 |

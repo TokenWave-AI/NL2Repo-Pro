@@ -35,13 +35,13 @@ Feature 得分指一个库中测试全部通过的 feature 所占的比例。下
 | Claude Opus 5.5 | Claude Code 2.1.311 | **61.7** | 87.2 | 7 | 58.9 | 57.6 | 59.2 | 61.0 | 78.6 |
 | GPT-6.1 Sol | Codex CLI 0.164.0 | **47.1** | 81.8 | 0 | 39.6 | 49.7 | 49.9 | 43.2 | 71.7 |
 | MiniMax M4 | Claude Code 2.1.304 | **44.3** | 79.7 | 0 | 37.1 | 50.2 | 42.1 | 42.1 | 68.0 |
-| Kimi K3.1 Pro | Claude Code 2.1.311 | **40.3** | – | – | – | – | – | – | – |
+| Hy4 | Claude Code 2.1.311 | **43.0** | 77.8 | 0 | 35.3 | 48.1 | 43.7 | 38.5 | 68.8 |
+| Kimi K3.1 Pro | Claude Code 2.1.311 | **40.3** | 75.1 | 0 | 33.0 | 46.8 | 37.5 | 38.9 | 63.8 |
 | DeepSeek V4.1 Flash | Claude Code 2.1.311 | **37.7** | 73.5 | 0 | 31.5 | 43.4 | 35.0 | 32.9 | 61.5 |
-| Hy4-preview | Claude Code 2.1.311 | **34.6** | 67.1 | 1 | 29.1 | 33.6 | 30.9 | 30.8 | 62.1 |
-| GLM-5.3 | Claude Code 2.1.311 | **30.6** | – | – | – | – | – | – | – |
+| GLM-5.3 | Claude Code 2.1.311 | **30.9** | 62.5 | 0 | 24.1 | 33.8 | 27.7 | 29.0 | 56.4 |
 | Grok 4.7 | Claude Code 2.1.311 | **22.5** | 51.4 | 0 | 15.5 | 25.1 | 18.5 | 23.3 | 47.4 |
 
-–：无此数据。所有系统的推理强度（reasoning effort）都设为 xhigh。逐题分数见 [`results/paper.tsv`](results/paper.tsv)。
+所有系统的推理强度（reasoning effort）都设为 xhigh，只有 Hy4 用 high（它的最高档）。逐题分数见 [`results/paper.tsv`](results/paper.tsv)，不带参数运行 `python scripts/summarize.py` 即可从中打印本表。
 
 ## 环境准备
 
@@ -94,14 +94,14 @@ export ANTHROPIC_BASE_URL=https://gateway.example.com
 harbor run -c configs/claude-opus-5-5.yaml -p NL2Repo-Pro/run --allow-agent-host gateway.example.com
 ```
 
-Claude Code 会在 base URL 后面加上 `/v1/messages`，所以要填 endpoint 的根地址。Codex 会加上 `/responses`，所以 `OPENAI_BASE_URL` 以 `/v1` 结尾。除 Claude Opus 5.5 和 GPT-6.1 Sol 以外，其他模型的配置都是在 Claude Code 中运行，因此需要一个通过 Anthropic Messages API 提供该模型的 endpoint。MiniMax M4 的配置保留了它评测时实际用的设置，和下表有三处不同：Claude Code 版本是 2.1.304，模型别名和模型回退都保持默认，另外加了几项 endpoint 设置。
+Claude Code 会在 base URL 后面加上 `/v1/messages`，所以要填 endpoint 的根地址。Codex 会加上 `/responses`，所以 `OPENAI_BASE_URL` 以 `/v1` 结尾。除 Claude Opus 5.5 和 GPT-6.1 Sol 以外，其他模型的配置都是在 Claude Code 中运行，因此需要一个通过 Anthropic Messages API 提供该模型的 endpoint。MiniMax M4 的配置保留了它评测时实际用的设置，和下表有三处不同：Claude Code 版本是 2.1.304，模型别名和模型回退都保持默认，另外加了几项 endpoint 设置。 Hy4 的配置同样保留其运行时设置：推理强度 high（该模型的最高档），上下文窗口为模型默认值。
 
 要测试其他模型，复制最接近的配置，修改 `model_name` 和两个别名变量 `ANTHROPIC_DEFAULT_FABLE_MODEL`、`ANTHROPIC_SMALL_FAST_MODEL`。模型要在配置里设置：使用 `-c` 时，除非同时给出 `-a`，Harbor 会忽略 `-m`，而 `-a` 会替换配置里的 agent。
 
 | 设置 | Claude Code | Codex CLI |
 |---|---|---|
 | Harness 版本 | 2.1.311 | 0.164.0 |
-| 推理强度 | xhigh | xhigh |
+| 推理强度 | xhigh（Hy4 为 high） | xhigh |
 | 网页搜索和网页抓取 | 关闭 | 关闭 |
 | 模型 | 所有模型别名都指向被测模型 | 被测模型 |
 | 上下文窗口 | Claude Opus 5.5 由模型名中的 `[1m]` 决定，其他模型由 `CLAUDE_CODE_MAX_CONTEXT_TOKENS` 决定 | `model_context_window`，1,050,000 |
